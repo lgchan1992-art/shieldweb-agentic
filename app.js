@@ -130,6 +130,17 @@ function applyRegion(region) {
   $("#sw-region-note").textContent = `Region: ${REGION_LABEL[state.region]}`;
   $("#checklist-region").textContent = REGION_LABEL[state.region];
   $("#contacts-region-label").textContent = state.region === "korea" ? "Korea" : "Global";
+  // Re-synthesize the last local verdict for the newly chosen region.
+  if (state.lastResult && state.localEngine && state.engineMode === "local" && state.lastFw) {
+    try {
+      const res = state.localEngine.synthesize(state.lastResult.peers, state.region);
+      state.lastResult = res;
+      state.lastTriggers = res.verdict.triggers || [];
+      renderVerdict(res.verdict, state.lastFw);
+    } catch (err) {
+      console.error("Could not re-synthesize the verdict for the region:", err);
+    }
+  }
   renderChecklist(state.lastTriggers);
 }
 

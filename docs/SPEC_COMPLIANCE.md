@@ -129,7 +129,34 @@ The official playbook data (`data/playbooks.js`) is also shared through the acti
 (`bridge/bridge-actions.js`, `get_region_profile`, `callerOrigins: ["*"]`) so **other** agentic
 websites can read ShieldWeb's public official-contacts data after loading the network by URL.
 
-## 4. Known limitations
+## 4. Conformance check results (live site, 2026-12-25 KST)
+
+Command (official checker from `cognizant-ai-labs/agentic-web`, no API key set → the real-model step is the only skipped item):
+
+```shell
+node conformance/check_site.mjs https://lgchan1992-art.github.io/shieldweb-agentic/ --scripted-only
+```
+
+Result: **PASS** — files and page meet the Stage 1 criteria.
+
+| Check | Result | Note |
+| --- | --- | --- |
+| S1 site.url, S2 site.https | PASS | GitHub Pages HTTPS, `Access-Control-Allow-Origin: *` |
+| M1–M5 manifest.* | PASS | manifest, CORS, networks, BYOK router (`openrouter.ai/api/v1`), peer policy (1 allow-listed origin) |
+| L1 links.read | PASS | links.json public JSON |
+| N1–N12 network.* | PASS | public, CORS, parses, data-only, unique agents, front agent, instructions, references, peer URLs (3), grounded (2 site actions), private-context rule (`to_upstream: pii_quarantine`), no coded tools |
+| F1 files.secrets | PASS | no API key in public files |
+| R1 runtime.reference | PASS | the reference runtime loads it and starts at `shieldweb_guardian` |
+| P1 page.runs | PASS | 7 model requests to `openrouter.ai` with `shieldweb_guardian` instructions; the scripted model stood in as the model |
+| P2 page.model | INFO | skipped (--scripted-only; no real key in the check environment) |
+| P3 page.grounded | PASS | `website_get_lockdown_status` offered, called, result returned |
+| P4 page.asks | INFO | no irreversible action is offered — none needed a question |
+| P5 page.partner | PASS | the page asked before it contacted `lockdown_playbook`; the check declined and the page sent nothing |
+| P6 page.key | PASS | the check's key went only to the model router (`openrouter.ai`) |
+
+The same check passed against a localhost copy (`--local-site --scripted-only`) before deployment.
+
+## 5. Known limitations
 
 * Offline signals only: no WHOIS, DNS, reputation lookups or live link checks (privacy by design).
 * The local engine is rule-based: novel wording may score lower; the LLM path is available for

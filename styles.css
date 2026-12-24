@@ -199,10 +199,10 @@ summary:hover { color: var(--text); }
 .peer-card[data-level="CRITICAL"] .score-bar-fill { background: linear-gradient(90deg, var(--orange), var(--red)); }
 .score-num { font-family: var(--mono); font-weight: 700; font-size: 0.86rem; min-width: 28px; text-align: right; }
 .evidence-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.evidence-list li { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: baseline; font-size: 0.82rem; background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 6px 8px; }
-.evidence-label { font-weight: 700; }
-.evidence-detail { color: var(--muted); grid-column: 2; font-size: 0.78rem; }
-.evidence-points { font-family: var(--mono); font-weight: 700; color: var(--orange); }
+.evidence-list li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: baseline; font-size: 0.82rem; background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 6px 8px; }
+.evidence-label { grid-column: 1; font-weight: 700; }
+.evidence-detail { grid-column: 1 / -1; color: var(--muted); font-size: 0.78rem; }
+.evidence-points { grid-column: 2; font-family: var(--mono); font-weight: 700; color: var(--orange); text-align: right; }
 .peer-advice { font-size: 0.82rem; color: var(--text-dim); border-left: 3px solid var(--accent); padding-left: 10px; margin: 4px 0 0; }
 .peer-meta { font-size: 0.72rem; color: var(--muted); margin-top: auto; }
 

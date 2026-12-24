@@ -47,6 +47,14 @@ and every peer agent sees only tokenized text like `[REDACTED:ACCOUNT_1]`.
 | 🔐 **Data breach & credential leak** | leak notice + reused password + foreign-IP sign-in; masked email and IP; breach/account/network lockdown steps |
 | ✅ **Clean message** | false-positive check: every peer stays `CLEAN` |
 
+## Screenshots (live site)
+
+| | |
+| --- | --- |
+| ![Initial page](screenshots/01_initial.png) **1. Landing + demo cases** | ![Consent gate](screenshots/02_consent_gate.png) **2. Consent gate — origin, purpose, exact redacted payload** |
+| ![Peer findings](screenshots/03_peer_findings.png) **3. Three peer agents answer after consent** | ![Verdict](screenshots/04_verdict_playbook.png) **4. Verdict + official region playbook** |
+| ![Dark theme](screenshots/05_dark_theme.png) **5. Dark theme** | |
+
 ## Architecture
 
 ```
