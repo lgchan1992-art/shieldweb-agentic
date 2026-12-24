@@ -357,35 +357,40 @@ function renderVerdict(v, fw) {
   panel.hidden = false;
   const level = String(v.level || "CLEAN").toUpperCase();
   const levelEl = $("#verdict-level");
-  levelEl.textContent = level;
-  levelEl.dataset.level = level;
+  levelEl.textContent = v.inconclusive ? "NO VERDICT" : level;
+  levelEl.dataset.level = v.inconclusive ? "" : level;
   $("#verdict-kind").textContent = v.kind;
   $("#verdict-score").textContent = String(v.score);
   $("#risk-bar-fill").style.width = `${Math.max(2, Math.min(100, v.score))}%`;
-  $("#verdict-headline").textContent = v.headline;
+  $("#verdict-headline").textContent = v.inconclusive ? "No peer agent answered — no verdict yet." : v.headline;
 
   const doList = $("#verdict-do");
   const dontList = $("#verdict-dont");
   doList.replaceChildren();
   dontList.replaceChildren();
 
-  const doItems = level === "CLEAN"
-    ? ["Nothing to do — no smishing, voice-phishing or breach signals were found in this message.",
-       "Still open links and phone numbers from the company's official app or website, never from a message."]
-    : [...(v.advice?.do || [])];
+  const doItems = v.inconclusive
+    ? ["No peer was contacted (you declined, or the peer could not be reached). Nothing was sent anywhere.",
+       "Run the analysis again and allow the consent card, or check your connection to the peer origin (cdn.jsdelivr.net)."]
+    : (level === "CLEAN"
+      ? ["Nothing to do — no smishing, voice-phishing or breach signals were found in this message.",
+         "Still open links and phone numbers from the company's official app or website, never from a message."]
+      : [...(v.advice?.do || [])]);
   for (const item of doItems) doList.append(h("li", { text: item }));
-  if (level === "CLEAN") {
+  if (v.inconclusive) {
+    // no do-not list
+  } else if (level === "CLEAN") {
     dontList.append(h("li", { text: "Never share passwords, card numbers or one-time codes with anyone." }));
   } else {
     for (const item of v.advice?.dont || []) dontList.append(h("li", { text: item }));
   }
 
-  $("#verdict-playbook-title").textContent = level === "CLEAN" ? "Official playbook" : `Official playbook — ${v.book?.title || ""}`;
+  $("#verdict-playbook-title").textContent = (v.inconclusive || level === "CLEAN") ? "Official playbook" : `Official playbook — ${v.book?.title || ""}`;
   const stepList = $("#verdict-steps");
   stepList.replaceChildren();
   const steps = (v.steps || []).slice(0, 6);
   if (!steps.length) {
-    stepList.append(h("li", { text: level === "CLEAN" ? "No lockdown step is needed for this message." : "No playbook step matched." }));
+    stepList.append(h("li", { text: v.inconclusive ? "No playbook step — the verdict is inconclusive." : (level === "CLEAN" ? "No lockdown step is needed for this message." : "No playbook step matched.") }));
   }
   for (const s of steps) {
     stepList.append(h("li", {},
@@ -680,17 +685,13 @@ function initSettings() {
   } else {
     modelInput.value = PROVIDERS.openrouter.model;
   }
-  const syncProvider = () => {
+  const syncProvider = (force = false) => {
     const p = PROVIDERS[providerSel.value];
     routerRow.hidden = providerSel.value !== "custom";
-    if (providerSel.value !== "custom" && !modelInput.value) modelInput.value = p.model;
-    if (providerSel.value !== "custom" && PROVIDERS[providerSel.value] && modelInput.dataset.auto !== "0") {
-      modelInput.value = p.model;
-    }
+    if (providerSel.value !== "custom" && (force || !modelInput.value.trim())) modelInput.value = p.model;
   };
-  providerSel.addEventListener("change", () => { modelInput.dataset.auto = "1"; syncProvider(); });
-  modelInput.addEventListener("input", () => { modelInput.dataset.auto = "0"; });
-  syncProvider();
+  providerSel.addEventListener("change", () => syncProvider(true));
+  syncProvider(false);
 
   $("#sw-key-save").addEventListener("click", () => {
     const key = keyInput.value.trim();

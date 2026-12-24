@@ -495,18 +495,24 @@ export class LocalShieldEngine {
     const book = PLAYBOOKS[region] || PLAYBOOKS.global;
     const steps = level === "CLEAN" ? [] : stepsFor(region, [...triggers]);
 
-    const adviceDo = [...new Set(ok.flatMap((r) => (r.advice?.do || [])))];
-    const adviceDont = [...new Set(ok.flatMap((r) => (r.advice?.dont || [])))];
+    // Advice comes from the peer(s) that reached the overall level, so a smishing verdict
+    // does not lecture about phone calls and a clean peer adds nothing.
+    const topPeers = level === "CLEAN" ? [] : ok.filter((r) => r.level === level);
+    const advicePeers = topPeers.length ? topPeers : (level === "CLEAN" ? [] : ok.filter((r) => LEVEL_RANK[r.level] >= LEVEL_RANK.MEDIUM));
+    const adviceDo = [...new Set(advicePeers.flatMap((r) => (r.advice?.do || [])))];
+    const adviceDont = [...new Set(advicePeers.flatMap((r) => (r.advice?.dont || [])))];
 
     const headline = ok.length
       ? ok.reduce((best, r) => (LEVEL_RANK[r.level] > LEVEL_RANK[best.level] ? r : best), ok[0]).headline
       : "No peer answered";
+    const inconclusive = ok.length === 0;
 
     return {
       verdict: {
+        inconclusive,
         level,
         score,
-        kind,
+        kind: inconclusive ? "Inconclusive — no peer agent could be contacted" : kind,
         headline,
         region,
         triggers: [...triggers],

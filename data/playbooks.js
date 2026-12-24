@@ -332,11 +332,12 @@ export const PLAYBOOKS = {
 
 export const SEVERITY_ORDER = { critical: 0, high: 1, medium: 2, low: 3 };
 
-/** Steps for a region whose trigger matches, sorted by severity. */
+/** Steps for a region whose trigger matches, sorted by severity. No triggers → none. */
 export function stepsFor(region, triggers) {
   const wanted = new Set(triggers || []);
+  if (!wanted.size) return [];
   const book = PLAYBOOKS[region] || PLAYBOOKS.global;
   return book.steps
-    .filter((step) => step.triggers.includes("always") || step.triggers.some((t) => wanted.has(t)))
+    .filter((step) => step.triggers.some((t) => wanted.has(t)))
     .sort((a, b) => (SEVERITY_ORDER[a.severity] ?? 9) - (SEVERITY_ORDER[b.severity] ?? 9));
 }
