@@ -1,0 +1,67 @@
+{
+  "brand": "ShieldWeb Peer — Voice Phishing Analyst",
+  "networks": [
+    {
+      "name": "voice_guard",
+      "front_man": "voice_guard",
+      "hocon": "./voice_guard.network.json",
+      "description": "Analyzes a call note or phone script for voice-phishing signals: authority impersonation, safe-account stories, transfer or loan demands, code requests, remote-control apps and secrecy pressure.",
+      "tags": [
+        "shieldweb-peer",
+        "voice-phishing",
+        "impersonation"
+      ],
+      "sample_queries": [
+        "Does this call script look like voice phishing?",
+        "Someone said my account is linked to a crime and asked me to transfer money. Is that real?",
+        "Check this phone memo for impersonation signals."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "byok_router": "https://openrouter.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This peer contacts no other origins. It runs in the caller's browser on the caller's active router and never receives the visitor's key."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "voice_guard",
+    "front_man": "voice_guard",
+    "available": false,
+    "reason": "This is a static peer bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "voice_guard",
+        "front_man": "voice_guard",
+        "aliases": [
+          "voice_guard"
+        ],
+        "url": "voice_guard"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}

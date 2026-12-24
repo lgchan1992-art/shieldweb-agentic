@@ -1,0 +1,70 @@
+{
+  "brand": "ShieldWeb — Privacy-First Scam Defense",
+  "networks": [
+    {
+      "name": "shieldweb",
+      "front_man": "shieldweb_guardian",
+      "hocon": "./shieldweb.network.json",
+      "description": "Privacy-first defense against smishing, voice phishing, data breaches and account takeover. Paste any suspicious message, call note or breach notice; personal data is quarantined locally before any peer agent sees the text.",
+      "tags": ["agentic-web", "security", "privacy", "phishing-defense", "sly-data"],
+      "sample_queries": [
+        "Is this text message a smishing attempt?",
+        "I got a call saying my account will be frozen. Is it real?",
+        "My password was found in a data breach. What should I lock down right now?",
+        "Check this message from my bank — is it safe?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "byok_router": "https://openrouter.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [
+    "https://cdn.jsdelivr.net"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Allowlist only: the three published ShieldWeb defense peers served from cdn.jsdelivr.net (Smishing & URL Analyzer, Voice Phishing Analyst, Breach & Lockdown Playbook). Every contact needs the visitor's explicit consent, and private context (sly_data) is never forwarded to a peer."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "shieldweb",
+    "front_man": "shieldweb_guardian",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "shieldweb",
+        "front_man": "shieldweb_guardian",
+        "aliases": ["shieldweb", "shieldweb_guardian"],
+        "url": "shieldweb"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_region_profile", "get_lockdown_status"]
+  }
+}

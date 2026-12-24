@@ -1,0 +1,67 @@
+{
+  "brand": "ShieldWeb Peer — Breach & Lockdown Playbook",
+  "networks": [
+    {
+      "name": "lockdown_playbook",
+      "front_man": "lockdown_playbook",
+      "hocon": "./lockdown_playbook.network.json",
+      "description": "Analyzes a breach notice or account-takeover sign (reused password, leak notice, unknown login, malware) and returns the lockdown triggers and a prioritized playbook for the visitor's region.",
+      "tags": [
+        "shieldweb-peer",
+        "data-breach",
+        "lockdown"
+      ],
+      "sample_queries": [
+        "My password was found in a data breach. What should I lock down right now?",
+        "Someone logged in from a foreign IP. How do I block them?",
+        "Which accounts and IP settings should I lock after a leak?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "byok_router": "https://openrouter.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This peer contacts no other origins. It runs in the caller's browser on the caller's active router and never receives the visitor's key."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "lockdown_playbook",
+    "front_man": "lockdown_playbook",
+    "available": false,
+    "reason": "This is a static peer bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "lockdown_playbook",
+        "front_man": "lockdown_playbook",
+        "aliases": [
+          "lockdown_playbook"
+        ],
+        "url": "lockdown_playbook"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}

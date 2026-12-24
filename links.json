@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "networks": {
+    "shieldweb": {
+      "smishing_guard": "https://cdn.jsdelivr.net/gh/lgchan1992-art/shieldweb-agentic@main/peers/smishing-guard/smishing_guard",
+      "voice_guard": "https://cdn.jsdelivr.net/gh/lgchan1992-art/shieldweb-agentic@main/peers/voice-guard/voice_guard",
+      "lockdown_playbook": "https://cdn.jsdelivr.net/gh/lgchan1992-art/shieldweb-agentic@main/peers/lockdown-playbook/lockdown_playbook"
+    }
+  }
+}

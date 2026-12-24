@@ -1,0 +1,12 @@
+{
+  "name": "shieldweb-agentic",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ShieldWeb \u2014 privacy-first phishing, breach and account-lockdown agent network for the open agentic web",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

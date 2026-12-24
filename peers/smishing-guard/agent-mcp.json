@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "smishing_guard",
+  "front_man": "smishing_guard",
+  "available": false,
+  "reason": "This is a static peer bundle; a public MCP facade requires an application host."
+}

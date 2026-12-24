@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "shieldweb",
+      "front_man": "shieldweb_guardian",
+      "aliases": [
+        "shieldweb",
+        "shieldweb_guardian"
+      ],
+      "url": "shieldweb"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

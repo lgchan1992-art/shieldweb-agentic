@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShieldWeb — Privacy-first scam defense on the Open Agentic Web</title>
+  <meta name="description" content="ShieldWeb hides your personal data in your browser with a local privacy firewall, then asks three consent-gated peer agents on the open agentic web to score smishing, voice phishing and account breach — with or without an LLM key.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="agent-manifest" type="application/json" href="./agent-manifest.json">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 56 12v18c0 14-10 24-24 30C18 54 8 44 8 30V12z' fill='%2314b8a6'/%3E%3Cpath d='M32 4 56 12v18c0 14-10 24-24 30z' fill='%230d9488'/%3E%3Cpath d='M22 32l7 7 13-14' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="ShieldWeb home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><path d="M32 4 56 12v18c0 14-10 24-24 30C18 54 8 44 8 30V12z" fill="#14b8a6"/><path d="M22 32l7 7 13-14" fill="none" stroke="#06201d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Shield<span>Web</span></span>
+        <span class="brand-sub">Privacy-first scam defense · Open Agentic Web</span>
+      </span>
+    </a>
+    <div class="topbar-controls">
+      <div class="segmented" role="group" aria-label="Region of the official playbook">
+        <button type="button" class="seg-btn" id="sw-region-korea" data-region="korea" aria-pressed="true">🇰🇷 Korea</button>
+        <button type="button" class="seg-btn" id="sw-region-global" data-region="global" aria-pressed="false">🌍 Global</button>
+      </div>
+      <span class="chip engine-chip" id="sw-engine-chip" title="Which engine will run the agent network">● Local engine · no key needed</span>
+      <button type="button" class="icon-btn" id="sw-theme-toggle" aria-label="Toggle dark and light theme" title="Toggle theme">◐</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Open Agentic Web Challenge · Privacy firewall inside</p>
+        <h1>Check it before you click it.</h1>
+        <p class="lede">
+          Paste a suspicious text, a call note or a breach notice. ShieldWeb hides your personal data in your browser
+          first — then asks three peer agents, each on its own origin and only after your consent, to score the scam
+          and return the official next steps.
+        </p>
+        <ul class="hero-points">
+          <li><b>0</b> secrets leave the browser</li>
+          <li><b>1</b> consent gate per peer origin</li>
+          <li><b>100%</b> works without any API key</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="scenarios" aria-label="Demo scenarios">
+      <div class="section-head">
+        <h2>Try a demo case</h2>
+        <span class="hint">One click fills the message and runs the agent network.</span>
+      </div>
+      <div class="scenario-grid" id="scenario-grid"></div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel input-panel" aria-labelledby="h-input">
+        <div class="panel-head">
+          <h2 id="h-input"><span class="step-no">1</span> Your message</h2>
+          <span class="tag" id="sw-region-note">Region: 🇰🇷 Korea</span>
+        </div>
+        <label class="sr-only" for="sw-input">Paste a suspicious message, call note or breach notice</label>
+        <textarea id="sw-input" data-agent-check="input" rows="7" maxlength="8000" spellcheck="false"
+          placeholder="Paste a suspicious SMS, a call memo or a breach notice… (or pick a demo case above)"></textarea>
+        <div class="input-foot">
+          <span class="privacy-note">🔒 Personal data is masked here, in this browser, before anything else runs.</span>
+          <span class="char-count" id="sw-charcount">0</span>
+        </div>
+        <div class="input-actions">
+          <button type="button" class="primary" id="sw-run" data-agent-check="send">🛡 Run ShieldWeb analysis</button>
+          <button type="button" class="ghost-btn" id="sw-clear">Clear</button>
+        </div>
+      </section>
+
+      <aside class="panel audit-panel" aria-labelledby="h-firewall" aria-live="polite">
+        <div class="panel-head">
+          <h2 id="h-firewall"><span class="step-no">2</span> Local Privacy Firewall</h2>
+          <span class="badge" id="sw-firewall-state">idle</span>
+        </div>
+        <div class="audit-stats" id="audit-stats">
+          <div class="stat"><span class="stat-num" id="stat-quarantined">0</span><span class="stat-label">items quarantined</span></div>
+          <div class="stat"><span class="stat-num" id="stat-raw-sent">0</span><span class="stat-label">raw values sent</span></div>
+          <div class="stat"><span class="stat-num" id="stat-sly">0</span><span class="stat-label">sly_data keys held</span></div>
+        </div>
+        <div class="audit-list" id="audit-list">
+          <p class="muted">Paste a message and run the analysis to see exactly what the firewall hides.</p>
+        </div>
+        <details class="payload-details" id="payload-details">
+          <summary>What the peers actually receive — safe payload</summary>
+          <pre id="payload-json" class="code-block">—</pre>
+        </details>
+      </aside>
+    </div>
+
+    <section class="pipeline" id="pipeline" hidden aria-live="polite">
+      <div class="panel step-card" id="step-consent">
+        <div class="panel-head">
+          <h2><span class="step-no">3</span> Consent gates · peer agent network</h2>
+          <span class="tag" id="consent-summary">0 of 3 contacts approved</span>
+        </div>
+        <p class="muted small">Each peer lives on another origin (<code>cdn.jsdelivr.net</code>). Nothing is fetched until you allow the contact; the payload is only the redacted text.</p>
+        <div class="peer-ledger" id="peer-ledger"></div>
+      </div>
+
+      <div class="peer-cards" id="peer-cards"></div>
+
+      <div class="panel verdict-panel" id="verdict-panel" hidden>
+        <div class="verdict-head">
+          <div>
+            <p class="eyebrow">ShieldWeb verdict</p>
+            <div class="verdict-level" id="verdict-level">—</div>
+            <div class="verdict-kind" id="verdict-kind"></div>
+          </div>
+          <div class="verdict-meter" aria-hidden="true">
+            <div class="meter-value" id="verdict-score">0</div>
+            <div class="meter-label">/ 100 risk</div>
+          </div>
+        </div>
+        <div class="risk-bar"><div class="risk-bar-fill" id="risk-bar-fill"></div></div>
+        <h3 id="verdict-headline"></h3>
+        <div class="verdict-grid">
+          <div class="verdict-col">
+            <h4>What to do now</h4>
+            <ol id="verdict-do" class="do-list"></ol>
+            <h4>Do not</h4>
+            <ul id="verdict-dont" class="dont-list"></ul>
+          </div>
+          <div class="verdict-col">
+            <h4 id="verdict-playbook-title">Official playbook</h4>
+            <ol id="verdict-steps" class="step-list"></ol>
+          </div>
+        </div>
+        <div class="verdict-actions">
+          <button type="button" class="ghost-btn" id="copy-report">📋 Copy report</button>
+          <span class="muted small" id="copy-status"></span>
+        </div>
+      </div>
+
+      <div class="panel llm-panel" id="llm-panel" hidden>
+        <div class="panel-head">
+          <h2><span class="step-no">4</span> LLM agent answer <span class="badge" id="llm-badge">BYOK</span></h2>
+          <span class="tag" id="llm-status">idle</span>
+        </div>
+        <p class="muted small">The reference browser runtime runs the same published network on your chosen model. Your key goes only to your router, never to a peer site. Private context (<code>pii_quarantine</code>) stays in memory and is not forwarded to peers.</p>
+        <div class="llm-progress" id="llm-progress"></div>
+        <div class="llm-answer-body" id="llm-answer"></div>
+      </div>
+    </section>
+
+    <section class="panel checklist-panel" aria-labelledby="h-checklist">
+      <div class="panel-head">
+        <h2 id="h-checklist"><span class="step-no">✓</span> Lockdown checklist <span class="tag" id="checklist-region">🇰🇷 Korea</span></h2>
+        <span class="tag" id="checklist-progress-text">0 of 0 done</span>
+      </div>
+      <p class="muted small">Official steps for the selected region. Ticks are saved only in this browser (localStorage) — nothing is uploaded.</p>
+      <div class="progress"><div class="progress-bar" id="checklist-progress-bar"></div></div>
+      <ul class="checklist" id="checklist"></ul>
+      <div class="checklist-foot">
+        <button type="button" class="ghost-btn" id="checklist-reset">Reset checklist</button>
+        <span class="muted small">Relevant steps are highlighted after an analysis.</span>
+      </div>
+      <details class="contacts-details">
+        <summary>Official contacts — <span id="contacts-region-label">Korea</span></summary>
+        <ul class="contacts" id="contacts"></ul>
+      </details>
+    </section>
+
+    <div class="two-col">
+      <section class="panel settings-panel" id="settings" aria-labelledby="h-settings">
+        <div class="panel-head">
+          <h2 id="h-settings">⚙ AI model settings <span class="muted small">(optional · BYOK)</span></h2>
+          <span class="badge" id="sw-mode-badge">Local engine</span>
+        </div>
+        <p class="muted small">
+          ShieldWeb works fully without a key: the keyless local engine evaluates the same published agent network
+          (manifest → network → links.json → peers). Add your own LLM key to let a model orchestrate that network
+          through the reference runtime. The key stays in this browser and goes only to the router you choose.
+        </p>
+        <div class="settings-grid">
+          <label for="sw-provider">Provider
+            <select id="sw-provider">
+              <option value="openrouter" selected>OpenRouter (browser-direct)</option>
+              <option value="openai">OpenAI</option>
+              <option value="custom">Custom OpenAI-compatible</option>
+            </select>
+          </label>
+          <label for="sw-model">Model
+            <input id="sw-model" type="text" autocomplete="off" spellcheck="false" placeholder="google/gemma-4-31b-it:free">
+          </label>
+          <label class="span2" for="sw-key">API key
+            <input id="sw-key" data-agent-check="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-v1-…  (stays in this browser)">
+          </label>
+          <label class="span2" for="sw-router" id="sw-router-row" hidden>Router base URL
+            <input id="sw-router" type="url" autocomplete="off" spellcheck="false" placeholder="https://your-router.example/v1">
+          </label>
+        </div>
+        <div class="settings-actions">
+          <button type="button" class="primary" id="sw-key-save" data-agent-check="key-save">Save &amp; use LLM</button>
+          <button type="button" class="ghost-btn" id="sw-key-clear">Use local engine (no key)</button>
+        </div>
+        <p class="muted small" id="sw-settings-status">Using the local engine — no key needed.</p>
+      </section>
+
+      <section class="panel spec-panel" aria-labelledby="h-spec">
+        <div class="panel-head">
+          <h2 id="h-spec">Open Agentic Web · published artifacts</h2>
+          <span class="tag">MVP profile 0.3</span>
+        </div>
+        <ul class="spec-links">
+          <li><a href="./agent-manifest.json">agent-manifest.json</a><span>manifest: network, BYOK router, peer_policy allowlist</span></li>
+          <li><a href="./shieldweb.network.json">shieldweb.network.json</a><span>resolved Neuro SAN network · data only</span></li>
+          <li><a href="./links.json">links.json</a><span>peer-network link map for the three link slots</span></li>
+          <li><a href="./peers/smishing-guard/agent-manifest.json">peers/smishing-guard/</a><span>Peer A — Smishing &amp; URL Analyzer</span></li>
+          <li><a href="./peers/voice-guard/agent-manifest.json">peers/voice-guard/</a><span>Peer B — Voice Phishing Analyst</span></li>
+          <li><a href="./peers/lockdown-playbook/agent-manifest.json">peers/lockdown-playbook/</a><span>Peer C — Breach &amp; Lockdown Playbook</span></li>
+          <li><a href="./runtime/README.md">runtime/</a><span>reference browser runtime (Apache-2.0)</span></li>
+          <li><a href="./docs/SPEC_COMPLIANCE.md">docs/SPEC_COMPLIANCE.md</a><span>spec checklist &amp; add-your-own-peer guide</span></li>
+        </ul>
+        <details class="spec-details">
+          <summary>How a message flows (privacy-first)</summary>
+          <ol class="flow-list">
+            <li><b>Local Privacy Firewall</b> — finds account, card, ID, phone, email, IP, name and secret values; replaces each with a <code>[REDACTED:TYPE_n]</code> token; keeps the originals in <code>sly_data.pii_quarantine</code> (memory only).</li>
+            <li><b>Network validation</b> — the manifest, the resolved network and links.json are fetched and validated; malformed or ambiguous data fails closed.</li>
+            <li><b>Peer-policy allowlist</b> — only origins in <code>allowed_peers</code> may be contacted.</li>
+            <li><b>Consent gate</b> — before each peer origin is contacted, you see the origin, the purpose and the exact redacted payload and choose Allow, Always allow (this session) or Decline.</li>
+            <li><b>Fetch-and-run locally</b> — the peer's manifest and network are fetched and run in this browser; private context is denied by default (no <code>to_downstream</code> rule).</li>
+            <li><b>Verdict + playbook</b> — peer evidence is synthesized into one verdict and the official steps of your region.</li>
+          </ol>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>ShieldWeb · MIT licensed · runs entirely in your browser · no cookies, no analytics</span>
+    <span class="footer-links">
+      <a href="./README.md">README</a> · <a href="./LICENSE">MIT License</a> · <a href="./docs/SPEC_COMPLIANCE.md">Spec compliance</a>
+    </span>
+  </footer>
+
+  <!-- Consent gate (used by the local engine and by the reference runtime's onConsent hook). -->
+  <div class="overlay" id="consent-layer" hidden>
+    <div class="consent-card" id="consent-card" role="dialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-purpose">
+      <div class="consent-icon" aria-hidden="true">🔗</div>
+      <h2 id="consent-title">Contact peer agent?</h2>
+      <p class="consent-origin"><code id="consent-origin">cdn.jsdelivr.net</code> · peer network <code id="consent-peer">peer</code></p>
+      <p class="consent-purpose" id="consent-purpose"></p>
+      <div class="consent-payload">
+        <div class="consent-payload-label">Only this redacted payload is sent. Private vault (<code>sly_data.pii_quarantine</code>) stays in your browser:</div>
+        <pre id="consent-payload" class="code-block"></pre>
+      </div>
+      <div class="consent-actions">
+        <button type="button" class="primary" id="consent-allow">Allow contact</button>
+        <button type="button" class="ghost-btn" id="consent-always">Always allow this origin (session)</button>
+        <button type="button" class="ghost-btn danger" id="consent-decline">Decline</button>
+      </div>
+      <p class="consent-foot">The peer definition is fetched only after you allow it. “Always allow” is remembered for this browser session only.</p>
+    </div>
+  </div>
+
+  <div id="sw-toast" class="toast" role="status" aria-live="polite" hidden></div>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "lockdown_playbook",
+  "front_man": "lockdown_playbook",
+  "available": false,
+  "reason": "This is a static peer bundle; a public MCP facade requires an application host."
+}

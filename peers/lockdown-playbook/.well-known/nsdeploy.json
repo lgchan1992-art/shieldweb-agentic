@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "lockdown_playbook",
+      "front_man": "lockdown_playbook",
+      "aliases": [
+        "lockdown_playbook"
+      ],
+      "url": "lockdown_playbook"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

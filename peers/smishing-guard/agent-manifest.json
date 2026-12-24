@@ -1,0 +1,67 @@
+{
+  "brand": "ShieldWeb Peer — Smishing & URL Analyzer",
+  "networks": [
+    {
+      "name": "smishing_guard",
+      "front_man": "smishing_guard",
+      "hocon": "./smishing_guard.network.json",
+      "description": "Analyzes a suspicious text message or URL for smishing signals: shortened links, look-alike domains, risky TLDs, urgency pressure and credential or app-install lures.",
+      "tags": [
+        "shieldweb-peer",
+        "smishing",
+        "url-analysis"
+      ],
+      "sample_queries": [
+        "Check this text message and its link for smishing signals.",
+        "Is this URL a look-alike of a bank domain?",
+        "Does this delivery notice look like a scam?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "byok_router": "https://openrouter.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This peer contacts no other origins. It runs in the caller's browser on the caller's active router and never receives the visitor's key."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "smishing_guard",
+    "front_man": "smishing_guard",
+    "available": false,
+    "reason": "This is a static peer bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "smishing_guard",
+        "front_man": "smishing_guard",
+        "aliases": [
+          "smishing_guard"
+        ],
+        "url": "smishing_guard"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}
